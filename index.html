@@ -93,7 +93,7 @@ addEventListener('error',function(e){showErr('ERR: '+e.message+' @'+(e.lineno||'
 <div id="huds"></div><div id="line"></div>
 <div id="menu"><i class="h">♥</i><i class="h">✿</i><i class="h">♥</i><i class="h">✿</i><i class="h">♥</i><i class="h">✿</i>
 <h1 id="title">ドキドキ剣道部</h1>
-<p>とってもドキドキするとっても硬派な剣道ゲーム‼️<br>今日から君もドキドキ剣道部の一員だ‼️</p>
+<p>相手の体力を0にしたら勝ち<br>竹刀(面・突き):長いリーチと一撃 / 素手:速い移動と手数<br>投げた竹刀は近づくと回収できる<br>横移動で技をかわせる。相手の打ち始めに当てると威力アップ<br>キーボード:WASD移動 I突き/ストレート J面/エルボー K投げ/キック L納刀/抜刀 Space防御 Shift踏込<br>納刀:Lで竹刀を背中に納めて素手で戦う(投げた後と同じ。素手は移動が速く手数が多い)。もう一度Lで抜刀<br>道場破り:初級から順に連戦。体力は次の試合に引き継ぎ(回復なし)。何人抜けるか挑戦して、スコアを公開するとランキングに載る<br>達人:反応が速くて、ジャスト防御も使ってくる / ドキドキ:理論上最強(反応ゼロ・ミスなし・ジャスト防御とジャスト踏込を全部決めてくる。防御すると突きで削ってくる)</p>
 <div id="lv"><button id="cpuBtn">CPU戦</button><button id="dojoBtn">道場破り</button><button data-l="3">2人対戦</button><button id="netBtn">オンライン</button><button id="rankBtn">ランキング</button><button id="dressBtn">着せ替え</button></div><div id="lv2"><button data-l="0">初級</button><button data-l="1">中級</button><button data-l="2">上級</button><button data-l="4">達人</button><button data-l="5">ドキドキ</button><button id="cpuBack">もどる</button></div></div>
 <div id="dress"><h2>着せ替え</h2><div id="dcols"></div><button id="dback">もどる</button></div>
 <div id="net"><h2>オンライン対戦</h2><div id="nbox"><button id="nMake">部屋を作る</button><input id="nCode" inputmode="numeric" maxlength="4" placeholder="部屋コード"><button id="nJoin">部屋に入る</button></div><p id="nst">1人が「部屋を作る」を押して、出た4けたのコードを相手に伝えます。
@@ -339,10 +339,84 @@ const COS={
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:faceFill(),transparent:true}));sp.scale.setScalar(.64);sp.position.set(0,1.8,0);c.g.add(sp);
   scarf(c,1.52,.24);
   f.legs.forEach(l=>c.m(ell(.13,.04,.22),Yl,l,0,-.46,.2));
-  return{leg:Nv,arm:Nv,hand:Wt,cuff:null};}}
+  return{leg:Nv,arm:Nv,hand:Wt,cuff:null};}},
+ akashobin:{n:'アカショウビン',build(f,c){
+  const Or=gm(0xe4501e,.55),Lo=gm(0xf58a46,.6),Vi=gm(0x9a74d6,.4,{metalness:.2}),Rd=gm(0xe01c1c,.35),Rd2=gm(0xc8161a,.4),Cl=gm(0x2a140c,.4),Wh=gm(0xffffff,.3);
+  c.m(ell(.36,.48,.32),Or,c.g,0,1.2,0);c.m(ell(.26,.38,.2),Lo,c.g,0,1.15,.13);
+  c.m(ell(.3,.3,.14),Vi,c.g,0,1.0,-.2);c.m(ell(.22,.22,.1),Vi,c.g,0,1.38,-.24);
+  c.m(ell(.34,.2,.3),Lo,c.g,0,.93,0);
+  for(const s of[-1,1]){const w=c.m(ell(.1,.3,.2),Or,c.g,s*.37,1.3,-.05);w.rotation.z=s*.12;}
+  c.m(ell(.3,.28,.3),Or,c.g,0,1.76,.02);c.m(ell(.2,.1,.2),Lo,c.g,0,1.62,.1);
+  for(const s of[-1,1]){c.m(ball(.055),Wh,c.g,s*.15,1.82,.22);c.m(ball(.04),Cl,c.g,s*.155,1.82,.265);c.m(ball(.012),Wh,c.g,s*.15,1.84,.3);}
+  c.m(new THREE.ConeGeometry(.11,.46,16).rotateX(Math.PI/2).translate(0,0,.23).scale(1,.85,1),Rd,c.g,0,1.73,.28);
+  c.m(new THREE.ConeGeometry(.09,.36,14).rotateX(Math.PI/2).translate(0,0,.18).scale(1,.6,1),Rd2,c.g,0,1.675,.3);
+  const tl=c.m(new THREE.ConeGeometry(.13,.4,6).scale(1.3,1,.4),Or,c.g,0,.88,-.42);tl.rotation.x=-1.97;
+  scarf(c,1.5,.2);
+  f.legs.forEach(l=>{l.geometry=cyl(.05,.04,.95,8);
+   c.m(ell(.17,.27,.17),Or,l,0,.22,0);c.m(ball(.055),Rd,l,0,-.38,0);
+   for(const a of[-.5,0,.5]){const t=c.m(cyl(.024,.016,.22,6).rotateX(Math.PI/2).translate(0,0,.11),Rd,l,0,-.455,.03);t.rotation.y=a;
+    const k=c.m(new THREE.ConeGeometry(.02,.07,5).rotateX(Math.PI/2),Cl,l,Math.sin(a)*.25,-.455,.03+Math.cos(a)*.25);k.rotation.y=a;}
+   const bt=c.m(cyl(.022,.015,.12,6).rotateX(Math.PI/2).translate(0,0,.06),Rd,l,0,-.455,-.01);bt.rotation.y=Math.PI;});
+  return{leg:Rd,arm:Or,hand:Rd,cuff:null};}},
+ ankou:{n:'ジョルダンヒレナガチョウチンアンコウ',build(f,c){
+  const Dk=gm(0x2b2024,.5),Dk2=gm(0x1b1417,.45),Mo=gm(0x6a1420,.5),Tt=gm(0xf2efe6,.35),Fn=gm(0xcfc6c9,.5,{transparent:true,opacity:.75}),Gw=new THREE.MeshBasicMaterial({color:0xa8fbff});
+  const fil=(p,x,y,z,len,rx,rz)=>{const m=c.m(cyl(.007,.002,len,4).translate(0,-len/2,0),Fn,p,x,y,z);m.rotation.set(rx,0,rz);return m;};
+  c.m(ell(.42,.5,.38),Dk,c.g,0,1.2,0);c.m(ell(.4,.36,.42),Dk,c.g,0,1.74,.06);
+  c.m(ell(.3,.06,.2),Mo,c.g,0,1.6,.25);c.m(ell(.33,.1,.34),Dk2,c.g,0,1.52,.18);
+  for(let i=-4;i<=4;i++){const a=i*.28,x=Math.sin(a)*.3,z=.2+Math.cos(a)*.24;
+   const u=c.m(new THREE.ConeGeometry(.018,.12,5),Tt,c.g,x,1.62,z);u.rotation.x=Math.PI;c.m(new THREE.ConeGeometry(.018,.1,5),Tt,c.g,x*.95,1.62,z);}
+  for(const s of[-1,1]){c.m(ball(.032),gm(0xe8e0a0,.3),c.g,s*.24,1.88,.33);c.m(ball(.016),c.K,c.g,s*.245,1.88,.36);}
+  const st=c.m(cyl(.014,.01,.5,6),Dk2,c.g,0,2.205,.445);st.rotation.x=.9;
+  c.m(ball(.065),Gw,c.g,0,2.36,.64);c.m(ball(.13),ADD(0x6ef0ff,.35),c.g,0,2.36,.64);
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2,m=c.m(new THREE.ConeGeometry(.01,.16,4),Gw,c.g,Math.sin(a)*.09,2.36+Math.cos(a)*.09,.64);m.rotation.z=-a;}
+  for(let i=0;i<26;i++){const A=i*.9,y=1.0+((i*37)%10)/10*.5,k=Math.sqrt(Math.max(0,1-((y-1.2)/.5)**2)),g=i%3===0;
+   c.m(ball(g?.02:.035),g?Gw:Dk2,c.g,.43*Math.sin(A)*k,y,.39*Math.cos(A)*k);}
+  for(let i=0;i<8;i++)fil(c.g,(i-3.5)*.05,1.62,-.3,.7+(i%3)*.15,1.9,0);
+  for(const s of[-1,1])for(let i=0;i<5;i++)fil(c.g,s*.4,1.45-i*.04,0,.8+(i%2)*.2,.15,s*(.45+i*.12));
+  for(let i=0;i<7;i++)fil(c.g,(i-3)*.06,.95,-.32,.9+(i%2)*.15,.9+(i%3)*.1,0);
+  scarf(c,1.46,.37);
+  f.legs.forEach(l=>{l.geometry=cyl(.14,.09,.95,10);
+   c.m(ell(.17,.3,.17),Dk,l,0,.2,0);c.m(box(.012,.8,.16),Fn,l,0,0,-.12);c.m(ball(.03),Gw,l,0,.05,.12);
+   c.m(ell(.14,.03,.24),Fn,l,0,-.46,.2);
+   for(let j=0;j<5;j++){const m=fil(l,(j-2)*.05,-.42,-.02,.35+(j%2)*.1,.5,(j-2)*.3);}});
+  return{leg:Dk,arm:Dk2,hand:Dk2,cuff:null};}},
+ echizen:{n:'エチゼンクラゲ',build(f,c){
+  const Jl=gm(0xf2e8d8,.3,{transparent:true,opacity:.82}),Bell=gm(0xf6eee0,.25,{transparent:true,opacity:.7,side:THREE.DoubleSide}),Br=gm(0xb98c5e,.5),Fr=gm(0xeadcc4,.55),Cr=gm(0xf7e3a8,.4,{transparent:true,opacity:.6});
+  c.m(cyl(.27,.3,.7,20),Jl,c.g,0,1.17,0);c.m(ball(.22),Fr,c.g,0,1.72,0);face(c,1.72,.22);
+  c.m(new THREE.SphereGeometry(1,36,18,0,Math.PI*2,0,Math.PI/2).scale(.72,.5,.72),Bell,c.g,0,1.82,0);
+  c.m(new THREE.SphereGeometry(1,24,10,0,Math.PI*2,0,Math.PI/2).scale(.5,.3,.5),Cr,c.g,0,1.84,0);
+  const rm=c.m(new THREE.TorusGeometry(.72,.035,8,40),Br,c.g,0,1.82,0);rm.rotation.x=Math.PI/2;
+  for(let i=0;i<20;i++){const a=i/20*Math.PI*2,lp=c.m(ell(.06,.05,.13),Br,c.g,Math.cos(a)*.72,1.79,Math.sin(a)*.72);lp.rotation.y=-a;}
+  for(let k=0;k<8;k++){const a=k/8*Math.PI*2;
+   for(let j=0;j<6;j++){const r=.3+.02*(j%2),m=c.m(ell(.1,.055,.1),j>3?Br:Fr,c.g,Math.cos(a)*r,1.42-j*.11,Math.sin(a)*r);m.rotation.y=k+j;}}
+  scarf(c,1.5,.28);
+  f.legs.forEach(l=>{l.geometry=cyl(.14,.11,.95,12);
+   for(let j=0;j<8;j++)for(const o of[0,Math.PI]){const a=j*1.4+o;c.m(ell(.07,.045,.07),j>5?Br:Fr,l,Math.cos(a)*.13,-.4+j*.11,Math.sin(a)*.13);}
+   c.m(ell(.17,.05,.24),Fr,l,0,-.45,.18);
+   for(let k=0;k<8;k++){const a=k/8*Math.PI*2,m=c.m(ell(.1,.035,.05),Br,l,Math.cos(a)*.15,-.42,Math.sin(a)*.15);m.rotation.y=-a;}});
+  return{leg:Jl,arm:Jl,hand:Br,cuff:null};}},
+ macho:{n:'マッチョ',build(f,c){
+  const Sk=gm(0xd69057,.38),Sd=gm(0xb8703c,.45),Hr=gm(0x151210,.6),Gd=gm(0xe6b53a,.3,{metalness:.6});
+  c.m(new THREE.LatheGeometry([[0,.82],[.27,.84],[.25,.95],[.23,1.05],[.27,1.2],[.33,1.35],[.4,1.45],[.36,1.56],[.2,1.62],[0,1.63]].map(p=>new THREE.Vector2(p[0],p[1])),28).scale(1,1,.68),Sk,c.g);
+  for(const s of[-1,1]){c.m(ell(.19,.14,.12),Sk,c.g,s*.16,1.4,.2);c.m(ell(.13,.26,.1),Sd,c.g,s*.31,1.18,-.05);c.m(ball(.14),Sk,c.g,s*.4,1.5,0);c.m(ell(.2,.1,.14),Sk,c.g,s*.14,1.58,-.1);
+   for(let r=0;r<3;r++)c.m(box(.075,.06,.04),Sd,c.g,s*.045,1.22-r*.09,.178);}
+  c.m(cyl(.11,.13,.14),Sk,c.g,0,1.62,0);c.m(ball(.22),Sk,c.g,0,1.78,0);c.m(ell(.17,.12,.17),Sk,c.g,0,1.7,.04);face(c,1.78,.22);
+  c.m(new THREE.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI*.5).scale(.235,.2,.24),Hr,c.g,0,1.87,-.01);
+  const hb=c.m(new THREE.TorusGeometry(.222,.02,6,28),c.tc,c.g,0,1.85,0);hb.rotation.x=Math.PI/2;
+  c.m(new THREE.CylinderGeometry(.3,.28,.22,24).scale(1,1,.72),c.tc,c.g,0,.93,0);
+  const wb=c.m(new THREE.TorusGeometry(.285,.02,6,28),Gd,c.g,0,1.03,0);wb.rotation.x=Math.PI/2;wb.scale.y=.72;
+  c.m(ell(.12,.1,.1),c.tc,c.g,0,.82,.2);
+  const pts=[[0,-.475],[.085,-.47],[.08,-.38],[.13,-.3],[.18,-.18],[.165,-.08],[.12,-.02],[.17,.08],[.24,.22],[.26,.33],[.24,.42],[.2,.475],[0,.475]].map(p=>new THREE.Vector2(p[0],p[1]));
+  f.legs.forEach(l=>{l.geometry=new THREE.LatheGeometry(pts,20);
+   c.m(ell(.13,.26,.1),Sk,l,0,.22,.1);c.m(ell(.12,.22,.09),Sd,l,0,.2,-.12);c.m(ell(.09,.16,.1),Sd,l,0,-.2,-.06);c.m(ball(.07),Sk,l,0,0,.1);
+   c.m(cyl(.245,.24,.18,16),c.tc,l,0,.39,0);c.m(ell(.12,.04,.2),Sk,l,0,-.46,.2);});
+  f.arms.forEach(a=>{a.scale.x=a.scale.z=1.7;});
+  const bic=f.arms.map(a=>c.m(ball(.1),Sk,a,0,-.12,0));
+  f.tick=()=>f.arms.forEach((a,i)=>bic[i].scale.set(1,1.5/a.scale.y,1));
+  return{leg:Sk,arm:Sk,hand:Sk,cuff:null};}}
 };
 function setCostume(f,id){
- f.costumeNodes.forEach(([p,o])=>p.remove(o));f.costumeNodes=[];f.spin=null;
+ f.costumeNodes.forEach(([p,o])=>p.remove(o));f.costumeNodes=[];f.spin=null;f.tick=null;if(!f.leg0)f.leg0=f.legs.map(l=>l.geometry);f.legs.forEach((l,i)=>{l.geometry=f.leg0[i];l.scale.x=l.scale.z=1;});f.arms.forEach(a=>{a.scale.x=a.scale.z=1;});
  const k=id!=='kendo',b=f.base;
  f.kit.forEach(m=>m.visible=!k);
  f.legs.forEach(l=>{l.material=b.navy;l.children.forEach(c=>c.visible=!k);});
@@ -736,7 +810,7 @@ f.pose=mix(idleOf(f),armed(f)?[-.35,1.05,.1,.35,-2.3,0]:[-.5,1,-.2,.2,1.3,.55],k
  if(!f.jm)f.body.rotation.y=damp(f.body.rotation.y,f.atk===ATK.yoko?(f.t<f.atk.w*.65?.5:-.7):f.atk===ATK.iaicut?-.5:f.atk===ATK.elbow&&f.t>.1?.9:f.atk===ATK.straight&&f.t>.07?.35:0,22,dt);
  if(f.atk===ATK.kick){const a=f.atk,t=f.t,th=t<a.w?-2.25*Math.pow(t/a.w,1.6):-2.25*(1-ease(clamp((t-a.w-.08)/(a.r-.08)))),l=f.legs[0];
   l.rotation.set(th,0,0);l.position.set(-.17,.97-.47*Math.cos(th),-.47*Math.sin(th));f.body.rotation.x=th*.14;}
- if(f.spin)f.spin.forEach(w=>w.rotation.x=f.walk*1.3);
+ if(f.spin)f.spin.forEach(w=>w.rotation.x=f.walk*1.3);if(f.tick)f.tick();
  if(f.flick){const T=performance.now()/1000;f.flick.forEach((m,i)=>{const s=1+.22*Math.sin(T*22+i*1.7);m.scale.set(s,1+.3*Math.sin(T*17+i),s);});}
  f.sw.updateMatrix();
  f.arms.forEach((a,i)=>{const s=new V(i?.3:-.3,1.48,0),h=f.hands[i].position.clone().applyMatrix4(f.sw.matrix),v=h.clone().sub(s);
@@ -804,12 +878,6 @@ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{try{__b('click')
 
 // ===== オンライン対戦(PeerJS・部屋コード)=====
 // ホスト=赤(P)が全ての判定を行い、ゲスト=白(E)は操作を送って結果を受け取る
-// 別々のWi-FiやVPN越しでもつながるように、STUN(住所確認)に加えて中継サーバー(TURN)も使う。
-// 無料の公開TURN(Open Relay)を入れてあるが、混み合うことがある。安定させたい場合は自分のTURN(Metered/Cloudflare等)の情報に差し替える。
-const ICE_SERVERS=[
- {urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},
- {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
-const PEER_OPT={config:{iceServers:ICE_SERVERS,iceCandidatePoolSize:4}};
 let peer=null,conn=null,tgt=null,netT=0,guestReady=false;
 const rin={mx:0,mz:0,g:false},rh={f:E,x:0,y:0,guard:false};
 const r3=v=>Math.round(v*1000)/1000;
@@ -868,15 +936,15 @@ function resetNet(){try{if(peer)peer.destroy();}catch(e){window.__e=e;}peer=conn
 function makeRoom(tries){
  if(typeof Peer==='undefined'){nst('通信の部品を読み込めませんでした。ネットにつながっているか確認してね');return;}
  resetNet();const code=String(1000+(Math.random()*9000|0));nst('部屋を作っています…');
- peer=new Peer('kendo-'+code,PEER_OPT);net='host';LH=0;layout();
+ peer=new Peer('kendo-'+code);net='host';LH=0;layout();
  peer.on('open',()=>nst('部屋コード: '+code+'\n相手にこの4けたを伝えてね。\nつながるのを待っています…'));
  peer.on('error',e=>{if(e.type==='unavailable-id'&&(tries||0)<5){makeRoom((tries||0)+1);}else{nst('エラー: '+e.type+'\nもう一度「部屋を作る」を押してみてね');}});
  peer.on('connection',c=>{if(conn){c.close();return;}conn=c;wire(c);});}
 function joinRoom(){
  if(typeof Peer==='undefined'){nst('通信の部品を読み込めませんでした。ネットにつながっているか確認してね');return;}
  const code=$('#nCode').value.trim();if(!/^\d{4}$/.test(code)){nst('4けたの数字を入れてね');return;}
- resetNet();nst('つないでいます…');peer=new Peer(undefined,PEER_OPT);net='guest';LH=1;layout();
- peer.on('open',()=>{conn=peer.connect('kendo-'+code,{reliable:true});wire(conn);const c0=conn;setTimeout(()=>{if(conn===c0&&!c0.open)nst('なかなかつながりません…\nコードが合っているか、相手が部屋を作ったままか確認してね。\nVPNを使っている場合は一度切ってみてね');},20000);});
+ resetNet();nst('つないでいます…');peer=new Peer();net='guest';LH=1;layout();
+ peer.on('open',()=>{conn=peer.connect('kendo-'+code,{reliable:true});wire(conn);});
  peer.on('error',e=>{nst(e.type==='peer-unavailable'?'その部屋コードは見つかりません':'エラー: '+e.type);});}
 const lvTop=on=>{$('#lv').style.display=on?'flex':'none';$('#lv2').style.display=on?'none':'flex';};
 $('#cpuBtn').onclick=()=>lvTop(false);$('#cpuBack').onclick=()=>lvTop(true);
